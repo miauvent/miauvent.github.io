@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14233a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Adventskalender</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 12l28 18h16l28-18v46a36 34 0 0 1-72 0z' fill='%23e39a4b'/%3E%3Ccircle cx='37' cy='55' r='6'/%3E%3Ccircle cx='63' cy='55' r='6'/%3E%3Cpath d='M44 68h12l-6 7z' fill='%23b5434a'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --nacht:#14233a; --nacht2:#2c4566; --schnee:#f4efe6; --schatten:#c9d3df;
+  --fassade:#8b3b33; --fassade2:#742d28; --dach:#3d2a2b; --laden:#2e5b49; --laden2:#24493a;
+  --holz:#efe2cb; --licht:#ffd07a; --glut:#ff9d3f; --tinte:#3a2620;
+  --serif:Cochin,"Hoefler Text",Baskerville,"Palatino Linotype",Georgia,serif;
+  --hand:"Bradley Hand","BradleyHandITCTT-Bold","Noteworthy","Segoe Print",cursive;
+}
+*{box-sizing:border-box}
+html{background:var(--nacht);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--serif);color:var(--schnee);
+  background:radial-gradient(90% 420px at 78% 60px,#4a6488 0,transparent 70%),linear-gradient(#14233a,#2c4566 70%,#4b6380);
+  background-attachment:scroll;overflow-x:hidden}
+body.fest{overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--licht);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+#schnee{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+svg{display:block;overflow:visible}
+
+/* ---------- Zauberwort ---------- */
+#schloss{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.karte{width:min(100%,380px);text-align:center}
+.karte .kopf{width:210px;margin:0 auto -14px;position:relative}
+.karte form{background:var(--schnee);color:var(--tinte);border-radius:22px;padding:30px 22px 24px;box-shadow:0 18px 50px #0007;position:relative}
+.karte h1{font-size:1.75rem;line-height:1.15;margin:0 0 4px;font-weight:700}
+.karte p{margin:0 0 16px;font-size:1.05rem}
+.karte input{width:100%;font-size:17px;padding:13px 14px;border:2px solid #cdbb9f;border-radius:12px;background:#fff;text-align:center}
+.karte input:focus{border-color:var(--laden);outline:none}
+.karte button{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--laden);color:#fff;font-size:1.1rem;font-weight:700}
+.karte button:disabled{opacity:.6}
+.karte output{display:block;min-height:1.4em;margin-top:12px;color:#9b2d2d}
+.schuettel{animation:schuettel .5s}
+@keyframes schuettel{20%,60%{transform:translateX(-9px) rotate(-3deg)}40%,80%{transform:translateX(9px) rotate(3deg)}}
+
+/* ---------- Himmel ---------- */
+header{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 26px) 18px 0;position:relative;display:flex;justify-content:space-between;gap:14px}
+header h1{margin:0;font-size:clamp(1.85rem,6.4vw,3.2rem);line-height:1.08;font-weight:700;text-wrap:balance}
+header p{margin:10px 0 0;font-size:clamp(1.02rem,2.6vw,1.2rem);color:#e2e8f0}
+.mond{flex:none;width:clamp(74px,14vw,118px);filter:drop-shadow(0 0 26px #ffe9b088)}
+
+/* ---------- Haus ---------- */
+.haus{max-width:1080px;margin:96px auto 0;padding:0 14px;position:relative}
+.dach{height:clamp(84px,12vw,130px);position:relative}
+.dach .flaeche{position:absolute;inset:0;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);
+  background:radial-gradient(circle at 50% 0,transparent 11px,#0003 12px 13px,transparent 14px) 0 0/28px 20px,
+  radial-gradient(circle at 50% 0,transparent 11px,#0003 12px 13px,transparent 14px) 14px 10px/28px 20px,linear-gradient(#57393a,var(--dach))}
+.dach .first{position:absolute;left:7.5%;right:7.5%;top:-13px;height:26px;border-radius:16px 18px 14px 20px;background:linear-gradient(#fff,var(--schatten))}
+.dach .kamin{position:absolute;right:20%;top:-66px;width:46px;height:60px;background:linear-gradient(90deg,#6d302b,#8b3b33 60%,#5d2622);border-radius:3px 3px 0 0}
+.dach .kamin:before{content:"";position:absolute;left:-6px;right:-6px;top:-9px;height:16px;border-radius:10px;background:linear-gradient(#fff,var(--schatten))}
+.rauch{position:absolute;right:calc(20% + 12px);top:-86px;width:20px;height:20px;border-radius:50%;background:radial-gradient(#fff,#fff0 70%);opacity:0;animation:rauch 6s infinite linear}
+.rauch:nth-of-type(2n){animation-delay:-3s}
+@keyframes rauch{0%{opacity:0;transform:none}15%{opacity:.28}100%{opacity:0;transform:translate(34px,-100px) scale(3)}}
+.dachkatze{position:absolute;bottom:calc(100% + 2px)}
+.schwanz{transform-box:fill-box;transform-origin:50% 100%;animation:wedel 3.2s ease-in-out infinite alternate}
+@keyframes wedel{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+.traufe{position:absolute;left:0;right:0;bottom:-25px;height:38px;z-index:2;background-repeat:repeat-x;background-size:150px 38px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 38'%3E%3Cpath d='M0 0h150v14q-7 9-15 3l-5 15-5-14q-10 8-20-1l-4 9-4-10q-12 7-22 0l-5 19-5-18q-11 9-21 0l-4 11-4-11q-12 8-21 0-8 4-15-3z' fill='%23eef2f6'/%3E%3C/svg%3E")}
+.kette{position:absolute;left:0;right:0;bottom:-60px;height:40px;z-index:1;background-size:120px 40px;background-repeat:repeat-x;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cpath d='M0 4Q60 44 120 4' fill='none' stroke='%231f3a30' stroke-width='2'/%3E%3Cg stroke='%231f3a30'%3E%3Cellipse cx='20' cy='20' rx='4' ry='6' fill='%23ffd07a'/%3E%3Cellipse cx='47' cy='29' rx='4' ry='6' fill='%23ff7b6b'/%3E%3Cellipse cx='75' cy='29' rx='4' ry='6' fill='%238fd6a8'/%3E%3Cellipse cx='102' cy='20' rx='4' ry='6' fill='%23ffd07a'/%3E%3C/g%3E%3C/svg%3E");animation:funkeln 2.4s ease-in-out infinite alternate}
+@keyframes funkeln{from{filter:brightness(.8)}to{filter:brightness(1.2) drop-shadow(0 0 6px #ffd07a99)}}
+.fassade{margin:0 1.6%;padding:64px 8px 34px;display:grid;grid-template-columns:repeat(3,1fr);row-gap:22px;align-items:end;
+ background:repeating-linear-gradient(#0000 0 21px,#0000000f 21px 22px),linear-gradient(90deg,var(--fassade2),var(--fassade) 14% 86%,var(--fassade2));box-shadow:inset 0 30px 30px -18px #0006}
+
+.fenster{appearance:none;background:none;border:0;padding:0;margin:0 auto;width:62%;max-width:96px;min-width:60px;position:relative;display:block}
+.rahmen{display:block;position:relative;aspect-ratio:4/5;background:var(--holz);padding:4px;border-radius:7px 7px 2px 2px;perspective:420px}
+.innen{position:absolute;inset:4px;border-radius:4px 4px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 35%,#ffe3a6,#f2a24c 75%,#c9722f)}
+.innen svg{position:absolute;left:4%;right:4%;bottom:-3%;width:92%}
+.laden{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);transition:transform .9s cubic-bezier(.5,.05,.2,1.15);backface-visibility:visible;
+ background:repeating-linear-gradient(#0000 0 7px,#0002 7px 8px),linear-gradient(90deg,var(--laden),var(--laden2));border:1.5px solid #1b382c;z-index:2}
+.laden.l{left:4px;transform-origin:0 50%;border-radius:4px 0 0 0}
+.laden.r{right:4px;transform-origin:100% 50%;border-radius:0 4px 0 0}
+.laden svg{position:absolute;left:50%;top:11%;width:46%;transform:translateX(-50%);fill:#13281f}
+.frei:not(.offen) .laden svg{fill:var(--licht);filter:drop-shadow(0 0 5px var(--glut))}
+.heute:not(.offen) .rahmen{box-shadow:0 0 0 2px var(--licht),0 0 26px 6px #ffb04a99;animation:glimmen 2s ease-in-out infinite alternate}
+@keyframes glimmen{to{box-shadow:0 0 0 2px var(--licht),0 0 38px 13px #ffb04acc}}
+.offen .laden.l{transform:rotateY(-116deg)}
+.offen .laden.r{transform:rotateY(116deg)}
+.offen .rahmen{box-shadow:0 0 30px 3px #ffb55566}
+.schild{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:3;min-width:34px;height:34px;padding:0 4px;border-radius:17px;display:grid;place-items:center;
+ background:var(--holz);color:var(--tinte);font-weight:700;font-size:1.18rem;line-height:1;border:2px solid #b08a4f;transition:top .6s,transform .6s}
+.offen .schild{top:108%;transform:translate(-50%,-50%) scale(.78)}
+.sims{display:block;height:11px;margin:0 -7px;border-radius:7px 8px 4px 4px;background:linear-gradient(#fff 45%,var(--schatten) 60%,var(--holz) 62%)}
+.pfote{position:absolute;left:50%;bottom:4px;width:34%;transform:translate(-50%,0);z-index:2;clip-path:inset(0 0 0 0);height:0;overflow:hidden;transition:height .3s}
+.pfote svg{width:100%}
+.frech .pfote{height:40%}
+.frech .rahmen{animation:ruettel .5s}
+@keyframes ruettel{20%,60%{transform:rotate(-2.4deg)}40%,80%{transform:rotate(2.4deg)}}
+
+.tuer{width:74%;max-width:128px}
+.tuer .rahmen{aspect-ratio:4/5.9;border-radius:50px 50px 0 0;padding:6px}
+.tuer .innen,.tuer .laden{top:6px;bottom:0}
+.tuer .innen{border-radius:46px 46px 0 0}
+.tuer .laden{background:linear-gradient(90deg,#7c1f25,#a52c30);border-color:#4f1216}
+.tuer .laden.l{border-radius:46px 0 0 0}.tuer .laden.r{border-radius:0 46px 0 0}
+.tuer .laden svg{top:24%}
+.tuer .schild{min-width:44px;height:44px;border-radius:22px;font-size:1.45rem;background:#fff5dd;box-shadow:0 0 0 6px #2e5b49,0 0 0 8px #1b382c}
+.tuer.offen .schild{top:0}
+.tuer{margin-bottom:-18px}
+.tuer .sims{margin:0 -14px;height:14px}
+
+.boden{position:relative;margin-top:-6px;background:linear-gradient(#fff,#dfe7ef);color:#3a4a5f;padding:34px 16px calc(env(safe-area-inset-bottom) + 46px);text-align:center;border-radius:50% 50% 0 0/34px 34px 0 0;z-index:1}
+.schlafkatze{appearance:none;border:0;background:none;padding:0;width:150px;margin:0 auto;display:block}
+.schlafkatze .bauch{transform-box:fill-box;transform-origin:50% 100%;animation:atmen 3.6s ease-in-out infinite alternate}
+@keyframes atmen{to{transform:scale(1.025,1.05)}}
+.boden p{margin:10px 0 0;font-size:1.06rem}
+
+/* ---------- Foto ---------- */
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;margin:0;overflow:auto;color:var(--tinte)}
+dialog::backdrop{background:#0b1424e0}
+.huelle{min-height:100%;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 20px)}
+.polaroid{position:relative;width:min(100%,460px);margin-top:88px;background:#fffaf0;padding:14px 14px 22px;border-radius:5px;box-shadow:0 24px 70px #000a;transform:rotate(-1.2deg)}
+dialog[open] .polaroid{animation:auf .55s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes auf{from{opacity:0;transform:translateY(60px) rotate(5deg) scale(.85)}}
+.polaroid .gast{position:absolute;bottom:100%;left:50%;width:124px;margin-left:-62px;clip-path:inset(-60px -40px 0)}
+.polaroid .gast svg{margin-bottom:-22px}
+.tatze{position:absolute;top:-11px;width:30px;height:25px;border-radius:12px 12px 14px 14px;box-shadow:0 2px 3px #0004;z-index:2;background:linear-gradient(90deg,#0000 31%,#0004 31% 36%,#0000 36% 64%,#0004 64% 69%,#0000 69%) 0 10px/100% 10px no-repeat var(--f)}
+.tatze.a{left:calc(50% - 46px)}.tatze.b{left:calc(50% + 16px)}
+.bild{background:linear-gradient(#253b58,#4b6380);display:grid;place-items:center;min-height:150px;overflow:hidden}
+.bild img{display:block;width:100%;max-height:56vh;max-height:56dvh;object-fit:contain;background:#efe5d3}
+.bild .ersatz{width:62%;padding:26px 0 0}
+.spruch{font-family:var(--hand);font-size:clamp(1.22rem,5vw,1.5rem);line-height:1.34;margin:18px 6px 0;white-space:pre-line;text-align:center;overflow-wrap:break-word}
+.ort{margin:12px 0 0;text-align:center;color:#7a6250;font-size:1rem}
+.zu{display:block;margin:20px auto 0;border:0;border-radius:12px;background:var(--laden);color:#fff;padding:12px 24px;font-weight:700;font-size:1.05rem}
+
+#blase{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,30px);opacity:0;transition:.3s;z-index:20;pointer-events:none;
+ width:max-content;max-width:min(88vw,400px);background:var(--schnee);color:var(--tinte);padding:13px 18px;border-radius:18px;font-size:1.1rem;text-align:center;box-shadow:0 10px 30px #0008}
+#blase.da{opacity:1;transform:translate(-50%,0)}
+#probe{position:sticky;top:0;z-index:30;background:#fff3c4;color:#4a3a00;font:14px/1.3 -apple-system,sans-serif;padding:8px 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+#probe select,#probe button{font:inherit;padding:4px 8px}
+
+@media (min-width:600px){.fassade{grid-template-columns:repeat(4,1fr);row-gap:32px;padding-top:74px}.tuer{order:205!important}}
+@media (min-width:1000px){.fassade{grid-template-columns:repeat(6,1fr);row-gap:30px}.tuer{order:195!important}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<main id="schloss" hidden>
+  <div class="karte">
+    <div class="kopf" id="wache"></div>
+    <form>
+      <h1>Miau! Wer ist da?</h1>
+      <p>Verrate mir das Zauberwort.</p>
+      <input id="wort" type="text" aria-label="Zauberwort" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <button>Reinkommen</button>
+      <output id="fehler" aria-live="polite"></output>
+    </form>
+  </div>
+</main>
+
+<div id="kalender" hidden>
+  <header>
+    <div><h1>Advent, Advent,<br>ein Kätzchen pennt</h1><p id="gruss"></p></div>
+    <svg class="mond" viewBox="0 0 100 100" aria-hidden="true"><path d="M17 40 18 6q1-4 5-1l21 14zM83 40 82 6q-1-4-5-1L56 19z" fill="#ffe9b5"/><circle cx="50" cy="55" r="41" fill="#ffefc6"/><g fill="#f3dba0"><circle cx="34" cy="45" r="7"/><circle cx="66" cy="68" r="9"/><circle cx="62" cy="38" r="4"/><circle cx="38" cy="75" r="4"/></g></svg>
+  </header>
+  <main class="haus">
+    <div class="dach" aria-hidden="true">
+      <i class="rauch"></i><i class="rauch"></i>
+      <div class="kamin"></div><div class="flaeche"></div><div class="first"></div>
+      <div class="dachkatze" id="dk1"></div><div class="dachkatze" id="dk2"></div>
+      <div class="kette"></div><div class="traufe"></div>
+    </div>
+    <div class="fassade" id="fassade"></div>
+  </main>
+  <footer class="boden"><button class="schlafkatze" id="schlaf" aria-label="Schlafende Katze streicheln"></button><p id="stand"></p></footer>
+</div>
+
+<dialog id="foto" aria-label="Türchen"><div class="huelle"><div class="polaroid">
+  <div class="gast" id="gast"></div><i class="tatze a"></i><i class="tatze b"></i><div class="bild" id="bild"></div>
+  <p class="spruch" id="spruch"></p><p class="ort" id="ort"></p>
+  <button class="zu" id="zu">Zurück zum Katzenhaus</button>
+</div></div></dialog>
+<div id="blase" role="status"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* ===== Katzen ===== */
+const FELLE = [
+  {f:'#e39a4b',d:'#b96c25',m:'tiger',a:'#7fae4c'}, {f:'#2e2b30',d:'#1a181c',m:'frack',a:'#f0c24b'},
+  {f:'#9aa0a8',d:'#6d737c',m:'tiger',a:'#e6b84a'}, {f:'#f4eee4',d:'#d8cbb8',m:'glueck',a:'#5f9fc4'},
+  {f:'#ead9bd',d:'#5a4136',m:'siam',a:'#58a7dc'},  {f:'#38343a',d:'#242126',m:'uni',a:'#a9d15a'},
+  {f:'#8a6a4c',d:'#5d4430',m:'tiger',a:'#b8c65a'}, {f:'#f7f3ec',d:'#ddd2c3',m:'uni',a:'#6fb1d6'}];
+const EXTRAS = ['', 'muetze', 'schal', 'geweih', 'glocke', ''];
+let nr = 0;
+function katze(i, o = {}) {
+  const k = FELLE[i % FELLE.length], x = o.extra ?? EXTRAS[(i * 5 + 1) % EXTRAS.length], id = 'k' + (++nr);
+  const augen = o.augen ?? ['auf','auf','zu','auf','zwinker'][i % 5];
+  const auge = (cx, zu) => zu
+    ? `<path d="M${cx-8} 55q8 8 16 0" fill="none" stroke="#1d1715" stroke-width="2.6" stroke-linecap="round"/>`
+    : `<ellipse cx="${cx}" cy="54" rx="8" ry="8.5" fill="${k.a}" stroke="#1d1715" stroke-width="1.2"/><g class="pupille"><ellipse cx="${cx}" cy="54" rx="3.6" ry="6.4" fill="#16110f"/><circle cx="${cx+1.6}" cy="51" r="1.7" fill="#fff"/></g>`;
+  const ohr = k.m === 'siam' ? k.d : k.f;
+  let p = '';
+  if (k.m === 'tiger') p = `<g stroke="${k.d}" stroke-width="4" stroke-linecap="round"><path d="M50 28v12M41 30l1.500 9M59 30l-1.500 9M15 58l10 1M16 67l9-2M85 58l-10 1M84 67l-9-2"/></g>`;
+  if (k.m === 'frack') p = `<path d="M50 48q4 12 18 16 2 20-18 24-20-4-18-24 14-4 18-16z" fill="#f6f1e9"/>`;
+  if (k.m === 'glueck') p = `<ellipse cx="28" cy="42" rx="17" ry="15" fill="#e09548"/><ellipse cx="76" cy="40" rx="14" ry="13" fill="#3a3336"/>`;
+  if (k.m === 'siam') p = `<ellipse cx="50" cy="64" rx="19" ry="17" fill="${k.d}" opacity=".85"/>`;
+  const schnauze = k.m === 'siam' || k.m === 'frack' ? '' : `<ellipse cx="50" cy="69" rx="13" ry="9" fill="#fff" opacity="${k.f==='#38343a'?.14:.5}"/>`;
+  const nase = k.m === 'siam' ? '#2b1c18' : '#d9737a';
+  const hell = k.m === 'uni' && i % 8 === 5 || k.m === 'frack' ? '#d8d2cc' : '#4a3b34';
+  const brust = k.m === 'frack' ? '#f6f1e9' : k.f, pfote = k.m === 'frack' ? '#f6f1e9' : k.m === 'siam' ? k.d : k.f;
+  const ex = {
+    muetze:`<path d="M22 35Q28 2 60 2q22 1 25 22-4 5-6 12z" fill="#c2313a"/><circle cx="84" cy="25" r="7" fill="#fff"/><rect x="20" y="30" width="60" height="11" rx="5.500" fill="#fff"/>`,
+    schal:`<path d="M20 80q30 16 60 0l2 10q-32 15-64 0z" fill="#b8353c"/><path d="M62 87l12-3 5 20-13 2z" fill="#9b262d"/><path d="M27 84l3 9M42 88l1 9M57 88l-1 9" stroke="#f3dfb5" stroke-width="3"/>`,
+    geweih:`<g fill="none" stroke="#7a5334" stroke-width="4" stroke-linecap="round"><path d="M36 30Q30 14 34 2M33 16l-10-6M66 30Q70 14 66 2M67 16l10-6"/></g>`,
+    glocke:`<path d="M22 82q28 13 56 0" fill="none" stroke="#b8353c" stroke-width="6"/><circle cx="50" cy="92" r="7" fill="#f2c14e" stroke="#a87a1f"/><path d="M46 93h8" stroke="#7a5716" stroke-width="1.600"/>`}[x] || '';
+  return `<svg viewBox="0 0 100 112" aria-hidden="true"><defs><clipPath id="${id}"><ellipse cx="50" cy="56" rx="36" ry="30"/></clipPath></defs>
+  <ellipse cx="50" cy="104" rx="34" ry="30" fill="${brust}"/>
+  <path d="M17 52 16 17q1-5 6-2l24 17z" fill="${ohr}"/><path d="M83 52 84 17q-1-5-6-2L54 32z" fill="${k.m==='glueck'?'#3a3336':ohr}"/>
+  <path d="M22 40V23l14 10zM78 40V23L64 33z" fill="#e7a3a0" opacity=".8"/>
+  <ellipse cx="50" cy="56" rx="36" ry="30" fill="${k.f}"/><g clip-path="url(#${id})">${p}</g>${schnauze}
+  ${auge(34, augen === 'zu')}${auge(66, augen !== 'auf')}
+  <path d="M45.500 64h9q1 1 0 2L50 70.500 45.500 66q-1-1 0-2z" fill="${nase}"/>
+  <path d="M50 70v3q-5 5-9 1M50 73q5 5 9 1" fill="none" stroke="${k.m==='siam'?'#f0dcc4':'#3a2a25'}" stroke-width="1.800" stroke-linecap="round"/>
+  <path d="M27 68 6 64M27 72 7 75M73 68l21-4M73 72l20 3" stroke="${hell}" stroke-width="1.200" opacity=".8"/>
+  ${x==='schal'||x==='glocke'?ex:''}
+  <g fill="${pfote}" stroke="#0003" stroke-width="1"><ellipse cx="30" cy="104" rx="12" ry="8.500"/><ellipse cx="70" cy="104" rx="12" ry="8.500"/></g>
+  <path d="M26 101v6M34 101v6M66 101v6M74 101v6" stroke="#0005" stroke-width="1.400" stroke-linecap="round"/>
+  ${x==='muetze'||x==='geweih'?ex:''}</svg>`;
+}
+const PFOTE = f => `<svg viewBox="0 0 40 60"><rect x="6" y="6" width="28" height="60" rx="14" fill="${f}"/><g fill="#e09a9a"><ellipse cx="20" cy="27" rx="7" ry="5.500"/><circle cx="11.500" cy="18" r="3"/><circle cx="20" cy="14" r="3"/><circle cx="28.500" cy="18" r="3"/></g></svg>`;
+const HERZ = '<svg viewBox="0 0 20 18"><path d="M10 18 1.700 9.500a5 5 0 0 1 8.300-6 5 5 0 0 1 8.300 6z"/></svg>';
+const sitz = (f, flip) => `<svg viewBox="0 0 70 92" width="62" ${flip?'style="transform:scaleX(-1)"':''}><path class="schwanz" d="M58 88q16-10 8-34-2-9 4-14" fill="none" stroke="${f}" stroke-width="7" stroke-linecap="round"/><path d="M18 92q-6-30 6-46L14 12q0-4 4-2l11 9h10l11-9q4-2 4 2L50 36q16 24 10 56z" fill="${f}"/><g fill="#f2c94c"><ellipse cx="28" cy="31" rx="4" ry="4.500"/><ellipse cx="42" cy="31" rx="4" ry="4.500"/></g><g class="pupille" fill="#111"><ellipse cx="28" cy="31" rx="1.600" ry="3.600"/><ellipse cx="42" cy="31" rx="1.600" ry="3.600"/></g></svg>`;
+const SCHLAF = `<svg viewBox="0 0 150 92"><ellipse cx="75" cy="86" rx="66" ry="7" fill="#b9c7d6"/><g class="bauch"><path d="M12 84Q2 34 62 28q66-6 74 34 3 22-8 22z" fill="#e39a4b"/><g stroke="#b96c25" stroke-width="5" stroke-linecap="round"><path d="M82 30l3 15M98 33l1 14M113 39l-2 13"/></g></g><path d="M134 70q10 18-18 17H62q-9-1-6-8 40 5 66-6z" fill="#cf8337"/><path d="M14 58 10 33q0-4 5-2l12 10h14l13-9q4-2 4 2l-3 24q4 26-21 27-25-2-20-27z" fill="#eaa75c"/><path d="M20 63q5 5 10 0M39 63q5 5 10 0" fill="none" stroke="#3a2620" stroke-width="2.400" stroke-linecap="round"/><path d="M31 69h7l-3.500 4z" fill="#b5535a"/><g fill="#8296ad" font-family="Cochin,Georgia,serif" font-weight="700"><text x="60" y="22" font-size="15">z</text><text x="72" y="13" font-size="19">z</text><text x="87" y="4" font-size="24">Z</text></g></svg>`;
+
+/* ===== Entschlüsseln ===== */
+const enc = new TextEncoder(), dec = new TextDecoder();
+let schluessel = null, haus = null;
+const normal = s => s.normalize('NFC').toLowerCase().replace(/[\s\-_\u2010-\u2015]+/g, ' ').trim();
+async function ableiten(wort) {
+  const s = await (await fetch('daten/salz.json', {cache:'no-cache'})).json();
+  const salz = Uint8Array.from(atob(s.salz), c => c.charCodeAt(0));
+  const roh = await crypto.subtle.importKey('raw', enc.encode(normal(wort)), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', hash:'SHA-256', salt:salz, iterations:s.runden}, roh, {name:'AES-GCM', length:256}, false, ['decrypt']);
+}
+async function holen(name, key) {
+  const r = await fetch(`daten/${name}.bin`, {cache:'no-cache'});
+  if (!r.ok) throw Object.assign(new Error('fehlt'), {fehlt: r.status === 404});
+  const b = new Uint8Array(await r.arrayBuffer());
+  const klar = new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:b.subarray(0,12), additionalData:enc.encode(name)}, key, b.subarray(12)));
+  const n = new DataView(klar.buffer).getUint32(0);
+  return {info: JSON.parse(dec.decode(klar.subarray(4, 4+n))), bild: klar.subarray(4+n)};
+}
+/* Merkt sich den Schlüssel (nicht das Wort) auf diesem Gerät */
+const db = () => new Promise((ok, nein) => { const r = indexedDB.open('katzenhaus', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = () => nein(r.error); });
+async function merken(k) { try { const d = await db(); d.transaction('s','readwrite').objectStore('s').put(k,'k'); } catch {} }
+async function erinnern() { try { const d = await db(); return await new Promise(ok => { const r = d.transaction('s').objectStore('s').get('k'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); } catch { return null; } }
+
+/* ===== Datum ===== */
+let probeTag = null;
+function heute() {
+  if (probeTag) return {j:haus.jahr, m:12, t:probeTag};
+  const [j,m,t] = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Zurich', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()).split('-').map(Number);
+  return {j,m,t};
+}
+function tageBis(tag) { const h = heute(); return Math.round((Date.UTC(haus.jahr,11,tag) - Date.UTC(h.j,h.m-1,h.t)) / 864e5); }
+
+let offen = new Set();
+try { offen = new Set(JSON.parse(localStorage.getItem('offen') || '[]')); } catch {}
+const sichern = () => { try { localStorage.setItem('offen', JSON.stringify([...offen])); } catch {} };
+
+/* ===== Aufbau ===== */
+const REIHE = [7,18,3,12,21,9,1,15,23,5,11,19,2,14,8,22,17,4,10,20,13,6,16];
+function bauen() {
+  const alle = REIHE.map((t,i) => [t, i*10]); alle.push([24, 215]);
+  alle.sort((a,b) => a[1]-b[1]);
+  $('fassade').innerHTML = alle.map(([t,o]) => `<button class="fenster${t===24?' tuer':''}" data-tag="${t}" style="order:${o}"><span class="rahmen"><span class="innen">${katze(t, t===24?{extra:'muetze',augen:'auf'}:{})}</span><span class="laden l">${HERZ}</span><span class="laden r">${HERZ}</span><span class="pfote">${PFOTE(FELLE[t%8].f)}</span><span class="schild">${t}</span></span><span class="sims"></span></button>`).join('');
+  $('dk1').innerHTML = sitz('#1c1a20'); $('dk2').innerHTML = sitz('#c67d35', true);
+  $('dk1').style.left = '17%'; $('dk2').style.left = '45%';
+  $('schlaf').innerHTML = SCHLAF;
+}
+function malen() {
+  const h = tageBis(1);
+  $('gruss').textContent = [haus.name && `Für ${haus.name}`, h > 1 ? `Noch ${h} Mal schlafen` : h === 1 ? 'Morgen geht es los!' : tageBis(24) >= 0 ? `Heute ist der ${heute().t}. Dezember` : 'Alle Türchen sind frei'].filter(Boolean).join(' · ');
+  document.querySelectorAll('.fenster').forEach(f => {
+    const t = +f.dataset.tag, d = tageBis(t), a = offen.has(t) && d <= 0;
+    f.classList.toggle('frei', d <= 0); f.classList.toggle('heute', d === 0); f.classList.toggle('offen', a);
+    f.setAttribute('aria-label', `Türchen ${t}, ${a ? 'geöffnet' : d <= 0 ? 'bereit zum Öffnen' : 'noch verschlossen'}`);
+  });
+  const n = [...offen].filter(t => tageBis(t) <= 0).length;
+  $('stand').textContent = n === 24 ? 'Alle 24 Katzen gefunden!' : n ? `${n} von 24 Katzen gefunden` : 'Psst, hier schläft noch jemand.';
+}
+
+/* ===== Türchen ===== */
+const FRECH = ['Nicht schummeln! Ich sehe alles.','Pfoten weg!','Miau? Nein.','Hier wird noch geschlafen.','Neugier ist eigentlich Katzensache.','Erst streicheln, dann warten.','Bestechung nur mit Thunfisch.'];
+let blaseUhr;
+function blase(t) { $('blase').textContent = t; $('blase').classList.add('da'); clearTimeout(blaseUhr); blaseUhr = setTimeout(() => $('blase').classList.remove('da'), 3200); }
+let bildUrl = null, beschaeftigt = false;
+async function oeffnen(f) {
+  const t = +f.dataset.tag, d = tageBis(t);
+  if (d > 0) {
+    f.classList.remove('frech'); void f.offsetWidth; f.classList.add('frech'); setTimeout(() => f.classList.remove('frech'), 1300);
+    return blase(`${FRECH[Math.floor(Math.random()*FRECH.length)]} Noch ${d} Mal schlafen.`);
+  }
+  if (beschaeftigt) return; beschaeftigt = true;
+  try {
+    const neu = !offen.has(t);
+    const [inhalt] = await Promise.all([holen('tag-' + t, schluessel), neu && new Promise(r => setTimeout(r, 50))]);
+    f.classList.add('offen');
+    if (neu) { offen.add(t); sichern(); await new Promise(r => setTimeout(r, 950)); }
+    await zeigen(t, inhalt); malen();
+  } catch (e) {
+    blase(e.fehlt ? 'Die Katzen basteln hier noch. Schau später nochmals vorbei!' : 'Das hat nicht geklappt. Bist du online?');
+  } finally { beschaeftigt = false; }
+}
+async function zeigen(t, {info, bild}) {
+  $('gast').innerHTML = katze(t, t===24 ? {extra:'muetze',augen:'auf'} : {});
+  const k = FELLE[t % FELLE.length]; document.querySelector('.polaroid').style.setProperty('--f', k.m==='frack' ? '#f6f1e9' : k.m==='siam' ? k.d : k.f);
+  $('blase').classList.remove('da');
+  if (bildUrl) URL.revokeObjectURL(bildUrl); bildUrl = null;
+  $('bild').replaceChildren();
+  if (bild.length) {
+    bildUrl = URL.createObjectURL(new Blob([bild], {type:'image/jpeg'}));
+    const img = new Image(); img.alt = info.ort ? `Foto: ${info.ort}` : `Foto hinter Türchen ${t}`; img.src = bildUrl;
+    try { await img.decode(); } catch {}
+    $('bild').append(img);
+  } else { const e = document.createElement('div'); e.className = 'ersatz'; e.innerHTML = katze(t+3, {augen:'auf'}); $('bild').append(e); }
+  $('spruch').textContent = info.text || ''; $('ort').textContent = info.ort || ''; $('ort').hidden = !info.ort;
+  $('foto').setAttribute('aria-label', `Türchen ${t}`);
+  document.body.classList.add('fest'); $('foto').showModal(); $('foto').scrollTop = 0; $('zu').focus({preventScroll:true});
+}
+$('zu').onclick = () => $('foto').close();
+$('foto').onclick = e => { if (e.target === $('foto') || e.target.className === 'huelle') $('foto').close(); };
+$('foto').onclose = () => { document.body.classList.remove('fest'); $('bild').replaceChildren(); if (bildUrl) URL.revokeObjectURL(bildUrl); bildUrl = null; };
+$('fassade').onclick = e => { const f = e.target.closest('.fenster'); if (f) oeffnen(f); };
+$('schlaf').onclick = () => blase(['Rrrrrrrr …','Prrrrr. Noch fünf Minuten.','Mrrrau. Etwas weiter links, bitte.'][Math.floor(Math.random()*3)]);
+
+/* ===== Start ===== */
+function wache(auf) { $('wache').innerHTML = katze(0, {extra:'muetze', augen: auf ? 'auf' : 'zu'}); }
+async function hinein(k) {
+  haus = (await holen('haus', k)).info; schluessel = k;
+  $('schloss').hidden = true; $('kalender').hidden = false; bauen(); malen(); probe();
+}
+function sperre() { $('kalender').hidden = true; $('schloss').hidden = false; wache(false); }
+let wach = false;
+$('wort').oninput = () => { const a = $('wort').value.length > 0; if (a !== wach) wache(wach = a); };
+document.querySelector('#schloss form').onsubmit = async e => {
+  e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; $('fehler').textContent = '';
+  try {
+    if (!crypto.subtle) throw Object.assign(new Error(), {https:true});
+    const k = await ableiten($('wort').value); await hinein(k); await merken(k); $('wort').value = '';
+  } catch (x) {
+    $('fehler').textContent = x.https ? 'Diese Seite braucht https.' : x.name === 'OperationError' ? 'Mauu … das war es nicht.' : 'Keine Verbindung. Versuch es nochmals.';
+    $('wache').classList.remove('schuettel'); void $('wache').offsetWidth; $('wache').classList.add('schuettel');
+  } finally { b.disabled = false; }
+};
+function probe() {
+  if (!window.VORSCHAU || $('probe')) return;
+  const p = document.createElement('div'); p.id = 'probe';
+  p.innerHTML = '<b>Vorschau</b><label>Tag: <select><option value="">echtes Datum</option>' + Array.from({length:24},(_,i)=>`<option>${i+1}</option>`).join('') + '</select></label><button>Alles wieder schliessen</button>';
+  p.querySelector('select').onchange = e => { probeTag = +e.target.value || null; malen(); };
+  p.querySelector('button').onclick = () => { offen.clear(); sichern(); malen(); };
+  document.body.prepend(p);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && haus) malen(); });
+setInterval(() => haus && malen(), 60000);
+
+/* Katzenaugen folgen dem Finger */
+let wartet = false;
+addEventListener('pointermove', e => { if (wartet) return; wartet = true; requestAnimationFrame(() => { wartet = false;
+  document.querySelectorAll('.pupille').forEach(p => { const r = p.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+    const a = Math.atan2(e.clientY - r.top, e.clientX - r.left - r.width/2); const s = p.closest('[style*="scaleX(-1)"]') ? -1 : 1;
+    p.setAttribute('transform', `translate(${(Math.cos(a)*2.600*s).toFixed(2)} ${(Math.sin(a)*2).toFixed(2)})`); }); }); }, {passive:true});
+
+/* Schnee */
+(() => { const c = $('schnee'), x = c.getContext('2d'); let w, h, fl = [];
+  const masse = () => { const d = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; c.width = w*d; c.height = h*d; x.setTransform(d,0,0,d,0,0);
+    fl = Array.from({length: Math.min(90, w*h/9000|0)}, () => ({x:Math.random()*w, y:Math.random()*h, r:.8+Math.random()*2.2, v:.25+Math.random()*.6, p:Math.random()*6})); };
+  masse(); let bw = innerWidth; addEventListener('resize', () => { if (innerWidth !== bw || innerHeight > h) { bw = innerWidth; masse(); } });
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  (function los() { x.clearRect(0,0,w,h); x.fillStyle = '#ffffffc0'; x.beginPath();
+    for (const f of fl) { f.y += f.v; f.p += .01; f.x += Math.sin(f.p)*.3; if (f.y > h+4) { f.y = -4; f.x = Math.random()*w; } x.moveTo(f.x+f.r,f.y); x.arc(f.x,f.y,f.r,0,7); }
+    x.fill(); requestAnimationFrame(los); })(); })();
+
+(async () => { const k = await erinnern(); if (k) { try { return await hinein(k); } catch {} } sperre(); })();
+</script>
+</body>
+</html>
